@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "481656928423",
+    "project_id": "appfiendsfind",
+    "storage_bucket": "appfiendsfind.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:481656928423:android:5e2606d9d2714a0d980382",
+        "android_client_info": {
+          "package_name": "com.example.appfiendsfind"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDwyWmKlwFIBFMdVv9E3c0-s_rRfcH4zc8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
