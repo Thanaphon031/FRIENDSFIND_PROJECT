@@ -1,80 +1,130 @@
 package com.example.appfiendsfind;
 
 import android.annotation.SuppressLint;
-import android.content.Intent;
+import android.app.Activity;
+import android.content.Intent;import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
-import android.widget.TextView;
+import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+
+import com.example.appfiendsfind.databinding.ActivityCreateProfileBinding;
 
 public class CreateProfileActivity extends AppCompatActivity {
 
-    EditText nicknameLabel, ageLabel, majorLabel;
-    TextView createTitle, nicknameTitle, ageTitle, genderTitle, statusTitle;
-    RadioGroup genderRadioGroup, statusRadioGroup;
-    RadioButton maleButton, femaleButton, studentButton, generalpublicButton;
-    Button createButton;
-    LinearLayout majorLayout;
+    private ActivityCreateProfileBinding binding;
+    private DatabaseHelper databaseHelper;
+    private ActivityResultLauncher<Intent> activityResultLauncher;
+    private Uri imageUri;
+    private String currentUserEmail; // ตัวแปรสำหรับเก็บ Email ของผู้ใช้ปัจจุบัน
 
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_create_profile);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        binding = ActivityCreateProfileBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
-        nicknameLabel = findViewById(R.id.nickname_label);
-        ageLabel = findViewById(R.id.age_label);
-        createTitle = findViewById(R.id.create_title);
-        nicknameTitle = findViewById(R.id.nickname_title);
-        ageTitle = findViewById(R.id.age_title);
-        genderTitle = findViewById(R.id.gender_title);
-        statusTitle = findViewById(R.id.status_title);
-        genderRadioGroup = findViewById(R.id.gender_radio_group);
-        statusRadioGroup = findViewById(R.id.status_radio_group);
-        maleButton = findViewById(R.id.male_button);
-        femaleButton = findViewById(R.id.female_button);
-        studentButton = findViewById(R.id.student_button);
-        generalpublicButton = findViewById(R.id.generalpublic_button);
-        createButton = findViewById(R.id.create_button);
-        majorLayout = findViewById(R.id.major_layout);
-        majorLabel = findViewById(R.id.major_label);
+        databaseHelper = new DatabaseHelper(this);
 
-        statusRadioGroup.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener(){
-            @Override
-            public void onCheckedChanged(RadioGroup group, int checkedId) {
-                if (checkedId == R.id.student_button){
-                    majorLayout.setVisibility(View.VISIBLE);
-                } else {
-                    majorLayout.setVisibility(View.GONE);
+        // 1. รับ Email ที่ส่งมาจาก LoginActivity (สำคัญมาก!)
+        Intent intent = getIntent();
+        currentUserEmail = intent.getStringExtra("USER_EMAIL");
+
+        // จัดการกรณีฉุกเฉินที่ไม่ได้รับ email (เพื่อความปลอดภัย)
+        if (currentUserEmail == null || currentUserEmail.isEmpty()) {
+            Toast.makeText(this, "เกิดข้อผิดพลาด: ไม่พบข้อมูลผู้ใช้", Toast.LENGTH_LONG).show();
+            // กลับไปหน้า Login ถ้าไม่มี email
+            Intent loginIntent = new Intent(this, LoginActivity.class);
+            startActivity(loginIntent);
+            finish(); // ปิดหน้านี้ไปเลย
+            return;
+        }
+
+        // 2. ลงทะเบียน Launcher เพื่อรอรับผลจากการเลือกรูป
+        activityResultLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    if (result.getResultCode() == Activity.RESULT_OK) {
+                        Intent data = result.getData();
+                        if (data != null && data.getData() != null) {
+                            imageUri = data.getData();
+                            binding.profileImage.setImageURI(imageUri);
+                        }
+                    }
                 }
+        );
+
+        // 3. ทำให้รูปโปรไฟล์ "คลิก" เพื่อเปิดแกลเลอรีได้
+        binding.profileImage.setOnClickListener(v -> {
+            Intent galleryIntent = new Intent(Intent.ACTION_PICK);
+            galleryIntent.setType("image/*");
+            activityResultLauncher.launch(galleryIntent);
+        });
+
+        // 4. แสดง/ซ่อน Major และ Occupation
+        binding.statusRadioGroup.setOnCheckedChangeListener((group, checkedId) -> {
+            if (checkedId == R.id.student_button) {
+                binding.majorLayout.setVisibility(View.VISIBLE);
+                binding.occupationLayout.setVisibility(View.GONE);
+            } else if (checkedId == R.id.generalpublic_button) {
+                binding.majorLayout.setVisibility(View.GONE);
+                binding.occupationLayout.setVisibility(View.VISIBLE);
             }
         });
 
-        createButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                //เปลี่ยนไปที่หน้า HomeActivity
-                System.out.println("Create Profile");
-                Intent createAct = new Intent(getApplicationContext(), HomeActivity.class);
-                startActivity(createAct);
+        // 5. จัดการปุ่ม "Create"
+        binding.createButton.setOnClickListener(v -> {
+            // ดึงข้อมูลทั้งหมดจากฟอร์ม
+            String nickname = binding.nicknameLabel.getText().toString();
+            String age = binding.ageLabel.getText().toString();
+
+            String gender = "";
+            int selectedGenderId = binding.genderRadioGroup.getCheckedRadioButtonId();
+            if (selectedGenderId != -1) {
+                gender = ((RadioButton) findViewById(selectedGenderId)).getText().toString();
+            }
+
+            String status = "";
+            String major = "";
+            String occupation = "";
+            int selectedStatusId = binding.statusRadioGroup.getCheckedRadioButtonId();
+            if (selectedStatusId == R.id.student_button) {
+                status = "Student";
+                major = binding.majorLabel.getText().toString();
+            } else if (selectedStatusId == R.id.generalpublic_button) {
+                status = "General Public";
+                occupation = binding.occupationLabel.getText().toString();
+            }
+
+            String imageUriString = (imageUri != null) ? imageUri.toString() : "";
+
+            // ตรวจสอบข้อมูลเบื้องต้นว่ากรอกครบหรือไม่
+            if (nickname.isEmpty() || age.isEmpty() || gender.isEmpty() || status.isEmpty()) {
+                Toast.makeText(CreateProfileActivity.this, "กรุณากรอกข้อมูลที่จำเป็นให้ครบถ้วน", Toast.LENGTH_SHORT).show();
+                return; // หยุดการทำงานถ้าข้อมูลไม่ครบ
+            }
+
+            // บันทึกข้อมูลลงฐานข้อมูลโดยใช้ currentUserEmail
+            Boolean isSaved = databaseHelper.saveProfileData(
+                    currentUserEmail, nickname, age, gender, status, major, occupation, imageUriString
+            );
+
+            if (isSaved) {
+                Toast.makeText(CreateProfileActivity.this, "สร้างโปรไฟล์สำเร็จ!", Toast.LENGTH_SHORT).show();
+
+                // ส่งต่อไปที่หน้า HomeActivity พร้อมแนบ Email
+                Intent homeIntent = new Intent(getApplicationContext(), HomeActivity.class);
+                homeIntent.putExtra("USER_EMAIL", currentUserEmail); // ส่ง email ต่อไปให้ Home
+                startActivity(homeIntent);
+                finish(); // ปิดหน้านี้ เพื่อไม่ให้ย้อนกลับมาได้
+            } else {
+                Toast.makeText(CreateProfileActivity.this, "สร้างโปรไฟล์ไม่สำเร็จ", Toast.LENGTH_SHORT).show();
             }
         });
-
     }
 }

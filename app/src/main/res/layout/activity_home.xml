@@ -28,18 +28,23 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent">
 
-            <ImageView
+            <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/imgProfile"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:padding="2dp"
+                android:scaleType="centerCrop"
                 android:src="@drawable/baseline_account_circle_24"
-                android:contentDescription="Profile Icon"/>
+                app:strokeColor="@color/white"
+                app:strokeWidth="2dp"
+                android:contentDescription="Profile Icon"
+                app:shapeAppearanceOverlay="@style/CircularShape"/>
 
             <TextView
                 android:id="@+id/profileUsername"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="HI,Username"
+                android:text="Username"
                 android:textColor="@color/white"
                 android:textSize="20sp"
                 android:textStyle="bold"

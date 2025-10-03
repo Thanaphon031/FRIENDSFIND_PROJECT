@@ -1,104 +1,120 @@
 package com.example.appfiendsfind;
 
 import android.annotation.SuppressLint;
-import android.content.Context; // เพิ่ม import นี้
-import android.content.Intent;  // เพิ่ม import นี้ถ้าจะใช้ Intent
-import android.content.SharedPreferences; // เพิ่ม import นี้
+import android.content.Intent;
+import android.database.Cursor;
+import android.net.Uri;
 import android.os.Bundle;
-import android.view.View;      // เพิ่ม import นี้ถ้าจะใช้ setOnClickListener กับ View อื่นๆ
-import android.widget.Button;
-import android.widget.GridLayout;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
-// import android.widget.Toast; // เพิ่ม import นี้ถ้าจะใช้ Toast
+import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.cardview.widget.CardView; // เพิ่ม import นี้ถ้าจะอ้างอิง CardView โดยตรง
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.appfiendsfind.databinding.ActivityHomeBinding;
+
 public class HomeActivity extends AppCompatActivity {
 
-    // TextViews สำหรับชื่อต่างๆ
-    TextView profileUsername, stadium1Name, stadium2Name, stadiumBlackName, stadiumSunName;
+    private ActivityHomeBinding binding;
+    private DatabaseHelper databaseHelper;
 
-    // ImageViews
-    ImageView imgProfile, headerLogo, imgStadium1, imgStadium2, imgStadiumBlack, imgStadiumSun;
-    Button homeButton, profileButton;
-    CardView cardStadium1, cardStadium2, cardStadiumBlack, cardStadiumSun;
-    GridLayout gridStadiums;
-
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_home);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> { // R.id.main คือ ID ของ root layout ใน activity_home.xml
+        binding = ActivityHomeBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
 
-        profileUsername = findViewById(R.id.profileUsername);
-        stadium1Name = findViewById(R.id.nameStadium1);
-        stadium2Name = findViewById(R.id.nameStadium2);
-        stadiumBlackName = findViewById(R.id.nameStadiumBlack);
-        stadiumSunName = findViewById(R.id.nameStadiumSun);
+        databaseHelper = new DatabaseHelper(this);
 
-        homeButton = findViewById(R.id.btnHome);
-        profileButton = findViewById(R.id.btnProfile);
+        // รับ email ที่ส่งมาจากหน้าก่อนหน้า
+        Intent intent = getIntent();
+        String currentUserEmail = intent.getStringExtra("USER_EMAIL");
 
-        imgProfile = findViewById(R.id.imgProfile);
-        headerLogo = findViewById(R.id.headerLogo);
-        imgStadium1 = findViewById(R.id.imgStadium1);
-        imgStadium2 = findViewById(R.id.imgStadium2);
-        imgStadiumBlack = findViewById(R.id.imgStadiumBlack);
-        imgStadiumSun = findViewById(R.id.imgStadiumSun);
+        // ตรวจสอบว่ามี email ที่ส่งมาหรือไม่
+        if (currentUserEmail != null && !currentUserEmail.isEmpty()) {
+            loadUserProfile(currentUserEmail);
+        } else {
+            // กรณีไม่ได้รับ email
+            Toast.makeText(this, "เกิดข้อผิดพลาด: ไม่พบข้อมูลผู้ใช้", Toast.LENGTH_LONG).show();
+            Intent loginIntent = new Intent(this, LoginActivity.class);
+            startActivity(loginIntent);
+            finish();
+        }
 
-        cardStadium1 = findViewById(R.id.cardStadium1);
-        cardStadium2 = findViewById(R.id.cardStadium2);
-        cardStadiumBlack = findViewById(R.id.cardStadiumBlack);
-        cardStadiumSun = findViewById(R.id.cardStadiumSun);
-
-        gridStadiums = findViewById(R.id.grid_stadiums);
-
-        imgStadium1.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                System.out.println("Go To Choose StadiumActivity1");
-                Intent stadium1Act = new Intent(HomeActivity.this, StadiumActivity1.class);
-                startActivity(stadium1Act);
-            }
+        // --- Listeners ของสนามต่างๆ ---
+        binding.imgStadium1.setOnClickListener(v -> {
+            Intent stadium1Act = new Intent(HomeActivity.this, StadiumActivity1.class);
+            startActivity(stadium1Act);
         });
 
-        imgStadium2.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                System.out.println("Go To Choose StadiumActivity2");
-                Intent stadium2Act = new Intent(HomeActivity.this, StadiumActivity2.class);
-                startActivity(stadium2Act);
-            }
+        binding.imgStadium2.setOnClickListener(v -> {
+            Intent stadium2Act = new Intent(HomeActivity.this, StadiumActivity2.class);
+            startActivity(stadium2Act);
         });
 
-        imgStadiumBlack.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                System.out.println("Go To Choose StadiumActivityBlack");
-                Intent stadiumBlackAct = new Intent(HomeActivity.this, StadiumActivityBlack.class);
-                startActivity(stadiumBlackAct);
-            }
+        binding.imgStadiumBlack.setOnClickListener(v -> {
+            Intent stadiumBlackAct = new Intent(HomeActivity.this, StadiumActivityBlack.class);
+            startActivity(stadiumBlackAct);
         });
 
-        imgStadiumSun.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                System.out.println("Go To Choose StadiumActivitySun");
-                Intent stadiumSunAct = new Intent(HomeActivity.this, StadiumActivitySun.class);
-                startActivity(stadiumSunAct);
-            }
+        binding.imgStadiumSun.setOnClickListener(v -> {
+            Intent stadiumSunAct = new Intent(HomeActivity.this, StadiumActivitySun.class);
+            startActivity(stadiumSunAct);
         });
+    }
+
+    /**
+     * เมธอดสำหรับดึงข้อมูลโปรไฟล์จากฐานข้อมูลและนำมาแสดงผลบน UI
+     * @param email อีเมลของผู้ใช้ที่ต้องการดึงข้อมูล
+     */
+    @SuppressLint("Range")
+    private void loadUserProfile(String email) {
+        Cursor cursor = databaseHelper.getProfileData(email);
+
+        if (cursor != null && cursor.moveToFirst()) {
+            // 1. ดึงข้อมูลทั้งหมดจาก Cursor
+            String nickname = cursor.getString(cursor.getColumnIndex("nickname"));
+            String imageUriString = cursor.getString(cursor.getColumnIndex("image_uri"));
+
+            // 2. ใช้ findViewById เพื่อหา TextView และ ImageView โดยตรงจาก ID
+            TextView profileUsernameTextView = findViewById(R.id.profileUsername);
+            ImageView profileImageView = findViewById(R.id.imgProfile);
+
+            // 3. ตรวจสอบว่าหา View เจอหรือไม่
+            if (profileUsernameTextView != null && profileImageView != null) {
+                // 4. นำข้อมูลไปใส่ใน UI
+                profileUsernameTextView.setText(nickname);
+
+                // ตรวจสอบและแสดงรูปโปรไฟล์
+                if (imageUriString != null && !imageUriString.isEmpty()) {
+                    Uri imageUri = Uri.parse(imageUriString);
+                    profileImageView.setImageURI(imageUri);
+                } else {
+                    // ถ้ารูปเป็นค่าว่าง ให้ใช้รูป default
+                    profileImageView.setImageResource(R.drawable.baseline_account_circle_24);
+                }
+            } else {
+                Toast.makeText(this, "Error: ไม่พบ View ของโปรไฟล์ใน Layout", Toast.LENGTH_SHORT).show();
+            }
+
+            // 5. ปิด Cursor **หลังจาก** ใช้งานข้อมูลเสร็จแล้วทั้งหมด
+            cursor.close();
+
+        } else {
+            // กรณีที่หาโปรไฟล์ไม่เจอ
+            Toast.makeText(this, "ไม่สามารถดึงข้อมูลโปรไฟล์ได้", Toast.LENGTH_LONG).show();
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
     }
 }
