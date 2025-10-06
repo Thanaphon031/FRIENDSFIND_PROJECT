@@ -1,13 +1,14 @@
 {
   "project_info": {
-    "project_number": "481656928423",
-    "project_id": "appfiendsfind",
-    "storage_bucket": "appfiendsfind.firebasestorage.app"
+    "project_number": "73360768245",
+    "firebase_url": "https://appfriendsfind-5567f-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "appfriendsfind-5567f",
+    "storage_bucket": "appfriendsfind-5567f.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:481656928423:android:5e2606d9d2714a0d980382",
+        "mobilesdk_app_id": "1:73360768245:android:baac0a56e3188f2e0c59bc",
         "android_client_info": {
           "package_name": "com.example.appfiendsfind"
         }
@@ -15,7 +16,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDwyWmKlwFIBFMdVv9E3c0-s_rRfcH4zc8"
+          "current_key": "AIzaSyC60ctyZrxO0j-QMZCp3oXHgAQe03k3mWM"
         }
       ],
       "services": {

@@ -9,9 +9,9 @@
               <option name="connection">
                 <ConnectionSetting>
                   <option name="appId" value="com.example.appfiendsfind" />
-                  <option name="mobileSdkAppId" value="1:481656928423:android:5e2606d9d2714a0d980382" />
-                  <option name="projectId" value="appfiendsfind" />
-                  <option name="projectNumber" value="481656928423" />
+                  <option name="mobileSdkAppId" value="1:73360768245:android:baac0a56e3188f2e0c59bc" />
+                  <option name="projectId" value="appfriendsfind-5567f" />
+                  <option name="projectNumber" value="73360768245" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

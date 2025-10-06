@@ -102,7 +102,6 @@ public class StadiumActivityBlack extends AppCompatActivity {
         TextView tv = (TextView) currentLayout.getChildAt(1);
         selectedActivity = tv.getText().toString();
 
-        Toast.makeText(this, "เลือกกิจกรรม: " + selectedActivity, Toast.LENGTH_SHORT).show();
     }
 
     // --- ฟังก์ชันสำหรับ Date Picker Dialog ---
