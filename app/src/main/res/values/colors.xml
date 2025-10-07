@@ -9,5 +9,7 @@
     <color name="green_light">#FF8BC34A</color>
     <color name="background_light">#FFF6F6F6</color>
     <color name="dark_green_frame">#FF2E7D32</color>
+    <color name="bottom_nav_selected_background">#4CAF50</color>
+    <color name="pastel_green_background">#E8F5E9</color>
 
 </resources>

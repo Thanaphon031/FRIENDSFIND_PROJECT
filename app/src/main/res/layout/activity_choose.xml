@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><androidx.constraintlayout.widget.ConstraintLayout
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -6,8 +7,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/friendsbk"
-    tools:context=".HomeActivity">
+    tools:context=".ChooseActivity">
 
+    <!-- 1. ส่วน Header (โครงสร้างถูกต้อง) -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/header_layout"
         android:layout_width="0dp"
@@ -50,7 +52,7 @@
                     android:id="@+id/tv_nickname"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Nickname"
+                    android:text="ชื่อเล่น"
                     android:textColor="@color/white"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -59,7 +61,7 @@
                     android:id="@+id/tv_age"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Age: -"
+                    android:text="อายุ: -"
                     android:textColor="@color/white"
                     android:textSize="14sp" />
 
@@ -67,7 +69,7 @@
                     android:id="@+id/tv_major_occupation"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Status: -"
+                    android:text="สถานะ: -"
                     android:textColor="@color/white"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -86,6 +88,7 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <!-- พื้นหลังสีขาวยาวสุดจอ (โครงสร้างถูกต้อง) -->
     <View
         android:id="@+id/white_background_view"
         android:layout_width="0dp"
@@ -96,6 +99,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- ScrollView สำหรับส่วนเนื้อหา (โครงสร้างถูกต้อง) -->
     <ScrollView
         android:id="@+id/scroll_view_content"
         android:layout_width="0dp"
@@ -116,7 +120,6 @@
             android:padding="8dp"
             android:layout_marginTop="24dp">
 
-            <!-- CardView ทั้ง 4 อัน อยู่ในนี้เหมือนเดิม -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardStadium1"
                 android:layout_width="0dp"
@@ -126,7 +129,6 @@
                 app:cardCornerRadius="12dp"
                 app:cardElevation="4dp"
                 app:cardBackgroundColor="@color/dark_green_frame">
-                <!-- ... เนื้อหาของ CardView 1 ... -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="145dp"
@@ -163,7 +165,6 @@
                 app:cardCornerRadius="12dp"
                 app:cardElevation="4dp"
                 app:cardBackgroundColor="@color/dark_green_frame">
-                <!-- ... เนื้อหาของ CardView 2 ... -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="145dp"
@@ -201,7 +202,6 @@
                 app:cardCornerRadius="12dp"
                 app:cardElevation="4dp"
                 app:cardBackgroundColor="@color/dark_green_frame">
-                <!-- ... เนื้อหาของ CardView 3 ... -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="145dp"
@@ -239,7 +239,6 @@
                 app:cardCornerRadius="12dp"
                 app:cardElevation="4dp"
                 app:cardBackgroundColor="@color/dark_green_frame">
-                <!-- ... เนื้อหาของ CardView 4 ... -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="145dp"
@@ -271,7 +270,7 @@
 
     </ScrollView>
 
-    <!-- เมนูบาร์ด้านล่าง (Bottom Bar) - ไม่ต้องแก้ไข -->
+    <!-- 3. เมนูบาร์ด้านล่าง (Bottom Bar) - (ยังไม่ได้อัปเดต) -->
     <androidx.cardview.widget.CardView
         android:id="@+id/bottom_bar_card"
         android:layout_width="0dp"
@@ -280,58 +279,108 @@
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="16dp"
         app:cardCornerRadius="12dp"
-        app:cardElevation="4dp"
+        app:cardElevation="8dp"
         app:layout_constraintBottom_toTopOf="@id/bottom_green_line"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
-
-        <!-- ... เนื้อหาของ Bottom Bar เหมือนเดิม ... -->
+        <!-- ... โค้ด Bottom Bar ที่ถูกต้องควรจะอยู่ตรงนี้ ... -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="horizontal"
             android:background="@color/dark_green_frame"
-            android:paddingStart="4dp"
-            android:paddingEnd="4dp"
-            android:paddingTop="0dp"
-            android:paddingBottom="0dp"
             android:gravity="center">
 
-            <Button
+            <!-- ปุ่มหน้าหลัก -->
+            <LinearLayout
                 android:id="@+id/btnHome"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:text="หน้าหลัก"
-                android:textColor="@color/white"
-                android:drawableTop="@drawable/baseline_home_24"
-                android:background="@android:color/transparent"
-                android:textSize="13sp"
-                android:drawablePadding="2dp"
+                android:background="@drawable/bottom_button_background_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
                 android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:minHeight="0dp"
-                android:minWidth="0dp"/>
+                android:paddingBottom="8dp">
 
-            <Button
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/baseline_home_24"
+                    app:tint="@color/white" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="หน้าหลัก"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- ปุ่มกิจกรรม -->
+            <LinearLayout
+                android:id="@+id/btnActivities"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bottom_button_background_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/outline_search_activity"
+                    app:tint="@color/white" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="กิจกรรม"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- ปุ่มโปรไฟล์ -->
+            <LinearLayout
                 android:id="@+id/btnProfile"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:text="โปรไฟล์"
-                android:textColor="@color/white"
-                android:drawableTop="@drawable/baseline_account_circle_24"
-                android:background="@android:color/transparent"
-                android:textSize="13sp"
-                android:drawablePadding="2dp"
+                android:background="@drawable/bottom_button_background_selector"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
                 android:paddingTop="8dp"
-                android:paddingBottom="8dp"
-                android:minHeight="0dp"
-                android:minWidth="0dp"/>
+                android:paddingBottom="8dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/baseline_account_circle_24"
+                    app:tint="@color/white" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="โปรไฟล์"
+                    android:textColor="@color/white"
+                    android:textSize="12sp" />
+            </LinearLayout>
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- เส้นสีเขียวด้านล่างสุด (Bottom Green Line) - ไม่ต้องแก้ไข -->
+    <!-- 4. เส้นสีเขียวด้านล่างสุด (โครงสร้างถูกต้อง) -->
     <View
         android:id="@+id/bottom_green_line"
         android:layout_width="0dp"
@@ -340,5 +389,4 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

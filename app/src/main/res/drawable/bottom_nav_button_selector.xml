@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- สถานะที่ 1: เมื่อปุ่มถูก "เลือก" (selected) -->
+    <item android:state_selected="true">
+        <shape>
+            <!-- ให้ใช้สีเขียวอ่อนที่เราเพิ่งสร้าง -->
+            <solid android:color="@color/bottom_nav_selected_background" />
+        </shape>
+    </item>
+
+    <!-- สถานะที่ 2: เมื่อปุ่มถูก "กด" (pressed) -->
+    <item android:state_pressed="true">
+        <shape>
+            <!-- ให้ใช้สีเขียวอ่อนเหมือนกัน เพื่อให้เห็นการตอบสนองตอนกด -->
+            <solid android:color="@color/bottom_nav_selected_background" />
+        </shape>
+    </item>
+
+    <!-- สถานะที่ 3: สถานะปกติ (default) -->
+    <item>
+        <shape>
+            <!-- ให้เป็นสีโปร่งใส (ไม่มีพื้นหลัง) -->
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+</selector>
+    

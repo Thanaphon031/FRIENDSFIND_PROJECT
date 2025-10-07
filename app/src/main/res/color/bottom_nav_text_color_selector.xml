@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- สถานะที่ 1: เมื่อปุ่มถูกเลือก (selected) ให้ใช้สีเขียว -->
+    <item android:state_selected="true" android:color="#4CAF50" />
+
+    <!-- สถานะที่ 2: สถานะปกติ (default) ให้ใช้สีขาว -->
+    <item android:color="@color/white" />
+
+</selector>
+    

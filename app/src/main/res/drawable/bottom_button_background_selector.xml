@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android"><!-- สถานะเมื่อถูกเลือก: ให้มีพื้นหลังสีเขียวอ่อน -->
+    <item android:state_selected="true">
+        <shape>
+            <solid android:color="#A5D6A7"/> <!-- สีเขียวอ่อน -->
+        </shape>
+    </item>
+
+    <!-- สถานะเมื่อถูกกด: ให้มีพื้นหลังสีเขียวที่เข้มขึ้นเล็กน้อย -->
+    <item android:state_pressed="true">
+        <shape>
+            <solid android:color="#66BB6A"/> <!-- สีเขียวเข้มขึ้น -->
+        </shape>
+    </item>
+
+    <!-- สถานะปกติ: โปร่งใส -->
+    <item android:drawable="@android:color/transparent" />
+
+</selector>
+    
